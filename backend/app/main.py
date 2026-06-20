@@ -1,7 +1,9 @@
 from fastapi import FastAPI
 from sqlalchemy import text
 
+from app.api.routes.documents import router as documents_router
 from app.api.routes.ingest import router as ingest_router
+from app.api.routes.jobs import router as jobs_router
 from app.db.session import SessionLocal
 
 
@@ -12,6 +14,8 @@ app = FastAPI(
 )
 
 app.include_router(ingest_router)
+app.include_router(documents_router)
+app.include_router(jobs_router)
 
 
 @app.get("/health")
