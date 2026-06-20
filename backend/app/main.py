@@ -1,10 +1,17 @@
 from fastapi import FastAPI
+from sqlalchemy import text
+
+from app.api.routes.ingest import router as ingest_router
+from app.db.session import SessionLocal
+
 
 app = FastAPI(
     title="DocsOps AI",
     description="Agentic Support Workflow Backend for public product documentation.",
     version="0.1.0",
 )
+
+app.include_router(ingest_router)
 
 
 @app.get("/health")
@@ -14,10 +21,6 @@ def health_check() -> dict[str, str]:
         "service": "docsops-ai",
         "version": "0.1.0",
     }
-
-from sqlalchemy import text
-
-from app.db.session import SessionLocal
 
 
 @app.get("/health/db")
