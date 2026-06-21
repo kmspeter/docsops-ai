@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16
+    container_name: docsops-db
+    environment:
+      POSTGRES_USER: docsops
+      POSTGRES_PASSWORD: docsops
+      POSTGRES_DB: docsops
+    ports:
+      - "5432:5432"
+    volumes:
+      - docsops_postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+    container_name: docsops-backend
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://docsops:docsops@db:5432/docsops
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+volumes:
+  docsops_postgres_data:
